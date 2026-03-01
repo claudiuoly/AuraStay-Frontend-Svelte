@@ -109,3 +109,19 @@ export function clearTokens(): void {
 export function isAuthenticated(): boolean {
 	return !!getAccessToken();
 }
+
+export function getRoleFromToken(): string | null {
+	const token = getAccessToken();
+	if (!token) return null;
+	try {
+		const payload = token.split('.')[1];
+		if (!payload) return null;
+		const decoded = JSON.parse(atob(payload.replace(/-/g, '+').replace(/_/g, '/')));
+		const role =
+			decoded.role ??
+			decoded['http://schemas.microsoft.com/ws/2008/06/identity/claims/role'];
+		return typeof role === 'string' ? role : null;
+	} catch {
+		return null;
+	}
+}

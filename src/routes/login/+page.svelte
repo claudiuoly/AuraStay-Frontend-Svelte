@@ -52,7 +52,13 @@
 				{ loginIdentifier: loginIdentifier.trim(), password },
 				{ rememberMe }
 			);
-			await goto(resolve('/landingpage'));
+			const role = auth.getRoleFromToken();
+			const staffRoles = ['SUPERADMIN', 'ADMIN', 'EMPLOYEE'];
+			if (role && staffRoles.includes(role)) {
+				await goto(resolve('/administration-panel'));
+			} else {
+				await goto(resolve('/in-lucru'));
+			}
 		} catch (err) {
 			loginError = err instanceof Error ? err.message : 'Autentificare eșuată.';
 		} finally {
@@ -81,6 +87,12 @@
 				phone: phone.trim(),
 				password: registerPassword
 			});
+			username = '';
+			email = '';
+			phone = '';
+			registerPassword = '';
+			registerError = '';
+			mode = 'login';
 			await goto(resolve('/login?registered=1'));
 		} catch (err) {
 			registerError = err instanceof Error ? err.message : 'Înregistrare eșuată.';
