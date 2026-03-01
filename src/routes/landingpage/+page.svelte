@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { resolve } from '$app/paths';
 	import { onMount } from 'svelte';
 	import { animate, stagger } from 'motion';
 	import SplitType from 'split-type';
@@ -57,6 +58,9 @@
 
 <svelte:head>
 	<title>AuraStay — Liniștea începe aici</title>
+	<!-- Preload hero images - type must match img to avoid "preloaded but not used" -->
+	<link rel="preload" as="image" href="/landing/facade.jpg" type="image/jpeg" fetchpriority="high" />
+	<link rel="preload" as="image" href="/landing/lobby.jpg" type="image/jpeg" fetchpriority="high" />
 </svelte:head>
 
 <!-- Loader: fațadă blurată + titlu AuraStay mare și vizibil -->
@@ -65,17 +69,23 @@
 	class="fixed inset-0 z-[100] flex items-center justify-center overflow-hidden"
 	aria-hidden="true"
 >
-	<!-- Fundal: imagine fațadă cu blur -->
-	<div
-		class="absolute inset-0 bg-cover bg-center bg-no-repeat"
-		style="background-image: url('/landing/facade.jpg'); filter: blur(8px); transform: scale(1.08);"
+	<!-- Fundal: imagine fațadă cu blur (preloaded for instant display) -->
+	<img
+		src="/landing/facade.jpg"
+		alt=""
+		width="1920"
+		height="1080"
+		loading="eager"
+		fetchpriority="high"
+		class="absolute inset-0 h-full w-full object-cover"
+		style="filter: blur(8px); transform: scale(1.08);"
 		aria-hidden="true"
-	></div>
+	/>
 	<!-- Overlay ușor pentru lizibilitate -->
 	<div class="absolute inset-0 bg-zinc-900/50" aria-hidden="true"></div>
 	<span
 		bind:this={loaderText}
-		class="relative z-10 text-5xl font-semibold tracking-tight text-white drop-shadow-[0_2px_20px_rgba(0,0,0,0.7)] md:text-6xl lg:text-7xl"
+		class="relative z-10 select-none text-5xl font-semibold tracking-tight text-white drop-shadow-[0_2px_20px_rgba(0,0,0,0.7)] md:text-6xl lg:text-7xl"
 	>
 		AuraStay
 	</span>
@@ -86,14 +96,18 @@
 	<img
 		bind:this={bgImage}
 		src="/landing/lobby.jpg"
-		alt="Lobby"
+		alt="Lobby AuraStay"
+		width="1920"
+		height="1080"
+		loading="eager"
+		fetchpriority="high"
 		class="absolute inset-0 h-full w-full object-cover"
 		style="transform: scale(1.15);"
 	/>
 
 	<div class="absolute inset-0 bg-black/30" aria-hidden="true"></div>
 
-	<div class="relative z-10 flex h-full flex-col items-center justify-center px-4 text-center">
+	<div class="relative z-10 flex h-full select-none flex-col items-center justify-center px-4 text-center">
 		<h1
 			bind:this={heroTitle}
 			class="text-5xl font-serif font-bold text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.6)] md:text-7xl lg:text-8xl [text-shadow:0_2px_24px_rgba(0,0,0,0.5)]"
@@ -115,13 +129,13 @@
 			<p
 				class="landing-body max-w-md text-sm font-semibold text-white drop-shadow-[0_1px_8px_rgba(0,0,0,0.6)] md:text-base"
 			>
-				Liniștea începe dincolo de recepție.
+				Liniștea începe dincolo de recepție
 			</p>
 			<div class="flex justify-center">
 				<Button
 					variant="default"
 					size="lg"
-					href="/login"
+					href={resolve('/login')}
 					class="min-w-[180px] border-0 bg-white font-semibold text-zinc-900 shadow-lg hover:bg-zinc-100"
 				>
 					Intră în cont
