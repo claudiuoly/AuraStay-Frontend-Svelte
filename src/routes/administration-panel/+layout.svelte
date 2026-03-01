@@ -1,4 +1,7 @@
 <script lang="ts">
+	import { goto } from '$app/navigation';
+	import { resolve } from '$app/paths';
+	import * as auth from '$lib/api/auth';
 	import * as Sidebar from '$lib/components/ui/sidebar/index.js';
 	import * as DropdownMenu from '$lib/components/ui/dropdown-menu/index.js';
 	import AppSidebar from '$lib/components/admin/AppSidebar.svelte';
@@ -7,6 +10,11 @@
 	import LogOutIcon from '@lucide/svelte/icons/log-out';
 
 	let { children } = $props();
+
+	function handleLogout() {
+		auth.clearTokens();
+		goto(resolve('/landingpage'));
+	}
 </script>
 
 <Sidebar.Provider>
@@ -28,7 +36,7 @@
 					<DropdownMenu.Content align="end" class="w-48">
 						<DropdownMenu.Item>Contul meu</DropdownMenu.Item>
 						<DropdownMenu.Separator />
-						<DropdownMenu.Item>
+						<DropdownMenu.Item class="cursor-pointer" onSelect={handleLogout}>
 							<LogOutIcon class="mr-2 size-4" />
 							Logout
 						</DropdownMenu.Item>
